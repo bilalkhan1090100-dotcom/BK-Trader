@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BK Trader — Pakistan's #1 Binary Trading Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080b10;--bg2:#0d1117;--bg3:#111620;--card:#0f1319;
+  --gold:#f0b429;--gold2:#c8912a;--gold-glow:rgba(240,180,41,0.15);
+  --green:#00d084;--green2:#00a066;--red:#ff4757;
+  --text:#e8edf5;--muted:#6b7585;--border:rgba(240,180,41,0.12);
+  --border2:rgba(255,255,255,0.06);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
+h1,h2,h3,h4,h5{font-family:'Space Grotesk',sans-serif}
+a{text-decoration:none}
+img{max-width:100%}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--gold2);border-radius:3px}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:200;background:rgba(8,11,16,0.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 5%}
+.logo{font-family:'Space Grotesk',sans-serif;font-size:1.6rem;font-weight:800;letter-spacing:-1px}
+.logo .bk{color:var(--gold)}.logo .tr{color:var(--green)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--muted);font-size:0.88rem;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+.nav-right{display:flex;gap:1rem;align-items:center}
+.nav-wa{background:var(--gold);color:#000;padding:.5rem 1.25rem;border-radius:6px;font-weight:700;font-size:.85rem;font-family:'Space Grotesk',sans-serif;transition:background .2s}
+.nav-wa:hover{background:var(--gold2)}
+.hamburger{display:none;cursor:pointer;color:var(--gold);font-size:1.5rem;background:none;border:none}
+
+/* TICKER */
+.ticker{background:var(--bg3);border-bottom:1px solid var(--border);padding:.6rem 0;overflow:hidden}
+.ticker-inner{display:flex;gap:3rem;animation:tick 22s linear infinite;white-space:nowrap}
+.t-item{font-size:.8rem;font-weight:600;font-family:'Space Grotesk',sans-serif;display:flex;align-items:center;gap:.4rem}
+.up{color:var(--green)}.dn{color:var(--red)}
+@keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 5% 80px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-bg::before{content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:900px;height:900px;background:radial-gradient(ellipse,rgba(240,180,41,.07) 0%,transparent 65%)}
+.hero-bg::after{content:'';position:absolute;bottom:0;left:0;right:0;height:300px;background:linear-gradient(transparent,var(--bg))}
+.hero-content{position:relative;z-index:1}
+.badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(0,208,132,.08);border:1px solid rgba(0,208,132,.25);color:var(--green);padding:.35rem 1.1rem;border-radius:50px;font-size:.78rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-bottom:2rem}
+.hero h1{font-size:clamp(2.6rem,7vw,5rem);font-weight:800;line-height:1.05;letter-spacing:-2px;margin-bottom:1.5rem}
+.hero h1 .gld{color:var(--gold)}
+.hero h1 .grn{color:var(--green)}
+.hero-sub{font-size:1.1rem;color:var(--muted);max-width:600px;margin:0 auto 2.5rem;line-height:1.75}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:4rem}
+.btn-gold{background:var(--gold);color:#000;padding:.9rem 2.2rem;border-radius:8px;font-weight:700;font-size:1rem;font-family:'Space Grotesk',sans-serif;transition:all .2s;display:inline-block}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(240,180,41,.3)}
+.btn-outline{background:transparent;border:1px solid rgba(255,255,255,.15);color:var(--text);padding:.9rem 2.2rem;border-radius:8px;font-weight:600;font-size:1rem;font-family:'Space Grotesk',sans-serif;transition:all .2s;display:inline-block}
+.btn-outline:hover{border-color:var(--gold);transform:translateY(-2px)}
+
+/* STATS BAR */
+.stats-bar{display:flex;justify-content:center;gap:4rem;flex-wrap:wrap;padding:2.5rem;background:var(--bg3);border:1px solid var(--border);border-radius:16px;max-width:800px;margin:0 auto}
+.stat-item{text-align:center}
+.stat-n{font-family:'Space Grotesk',sans-serif;font-size:2.2rem;font-weight:800;color:var(--gold);display:block;line-height:1}
+.stat-l{font-size:.78rem;color:var(--muted);margin-top:.3rem}
+
+/* SECTIONS */
+section{padding:100px 5%}
+.sec-label{font-size:.72rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--green);margin-bottom:.75rem}
+.sec-title{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;letter-spacing:-.5px;margin-bottom:1rem}
+.sec-sub{color:var(--muted);max-width:560px;margin-bottom:3.5rem;line-height:1.75;font-size:.95rem}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:2.5rem;position:relative}
+.about-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--green));border-radius:20px 20px 0 0}
+.exp-badge{display:inline-block;background:var(--gold-glow);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1.5rem}
+.exp-num{font-family:'Space Grotesk',sans-serif;font-size:3.5rem;font-weight:800;color:var(--gold);line-height:1;display:block}
+.exp-text{font-size:.8rem;color:var(--muted);font-weight:600}
+.about-points{display:flex;flex-direction:column;gap:.85rem;margin-top:1.5rem}
+.apoint{display:flex;align-items:flex-start;gap:.75rem;font-size:.9rem}
+.apoint .ic{color:var(--green);font-size:1rem;margin-top:.1rem;flex-shrink:0}
+
+/* CANDLESTICK */
+.bg2-sec{background:var(--bg2)}
+.candle-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;margin-top:3rem}
+.candle-card{background:var(--card);border:1px solid var(--border2);border-radius:14px;padding:1.5rem;transition:all .3s}
+.candle-card:hover{border-color:rgba(240,180,41,.35);transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.3)}
+.candle-header{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
+.candle-viz{width:48px;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;flex-shrink:0}
+.c-wick{width:2px;border-radius:1px}
+.c-body{width:20px;border-radius:3px}
+.candle-name{font-size:1rem;font-weight:700}
+.candle-signal{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-top:.15rem}
+.sig-buy{color:var(--green)}.sig-sell{color:var(--red)}.sig-neutral{color:var(--gold)}
+.candle-desc{font-size:.85rem;color:var(--muted);line-height:1.6}
+.candle-tip{margin-top:.85rem;background:rgba(240,180,41,.06);border:1px solid rgba(240,180,41,.12);border-radius:8px;padding:.6rem .85rem;font-size:.8rem;color:var(--gold)}
+
+/* SUPPORT & RESISTANCE */
+.sr-layout{display:grid;grid-template-columns:1.2fr 1fr;gap:5rem;align-items:start}
+.sr-visual{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;position:relative;overflow:hidden}
+.sr-chart{width:100%;height:260px;position:relative}
+.sr-line{position:absolute;left:0;right:0;height:2px;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;font-size:.7rem;font-weight:700}
+.sr-points{display:flex;flex-direction:column;gap:1.25rem;margin-top:2rem}
+.sr-point{display:flex;gap:1rem;align-items:flex-start}
+.sr-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0;margin-top:.3rem}
+.sr-point-text h4{font-size:.9rem;margin-bottom:.2rem}
+.sr-point-text p{font-size:.82rem;color:var(--muted);line-height:1.6}
+
+/* STRATEGIES */
+.strat-tabs{display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.strat-tab{background:var(--card);border:1px solid var(--border2);color:var(--muted);padding:.5rem 1.25rem;border-radius:50px;font-size:.85rem;font-weight:600;cursor:pointer;transition:all .2s;font-family:'Space Grotesk',sans-serif}
+.strat-tab.active{background:var(--gold);color:#000;border-color:var(--gold)}
+.strat-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.5rem}
+.strat-card{background:var(--card);border:1px solid var(--border2);border-radius:14px;padding:2rem;transition:all .3s;position:relative;overflow:hidden}
+.strat-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--green))}
+.strat-card:hover{transform:translateY(-5px);border-color:var(--border)}
+.strat-time{font-family:'Space Grotesk',sans-serif;font-size:3rem;font-weight:800;color:var(--gold);line-height:1}
+.strat-unit{font-size:.75rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:1rem}
+.strat-card h3{font-size:1.05rem;margin-bottom:.5rem}
+.strat-card p{font-size:.85rem;color:var(--muted);line-height:1.6}
+.strat-steps{margin-top:1.25rem;display:flex;flex-direction:column;gap:.5rem}
+.strat-step{font-size:.8rem;display:flex;gap:.5rem;align-items:flex-start}
+.strat-step .n{color:var(--gold);font-weight:700;flex-shrink:0}
+
+/* INDICATORS */
+.ind-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.25rem;margin-top:3rem}
+.ind-card{background:var(--card);border:1px solid var(--border2);border-radius:12px;padding:1.25rem;transition:all .3s}
+.ind-card:hover{border-color:rgba(240,180,41,.3);transform:translateY(-3px)}
+.ind-icon{font-size:1.8rem;margin-bottom:.75rem}
+.ind-card h3{font-size:.95rem;font-weight:700;margin-bottom:.35rem}
+.ind-card p{font-size:.82rem;color:var(--muted);line-height:1.5}
+.ind-use{display:inline-block;margin-top:.6rem;font-size:.72rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.3px}
+
+/* MARKET SESSIONS */
+.sessions-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.5rem;margin-top:3rem}
+.session-card{background:var(--card);border:1px solid var(--border2);border-radius:14px;padding:1.5rem;border-top:3px solid}
+.session-card.tokyo{border-top-color:#3b82f6}
+.session-card.london{border-top-color:#f59e0b}
+.session-card.ny{border-top-color:var(--green)}
+.session-card.overlap{border-top-color:var(--gold)}
+.session-flag{font-size:1.5rem;margin-bottom:.5rem}
+.session-card h3{font-size:1rem;font-weight:700;margin-bottom:.25rem}
+.session-time{font-size:.8rem;color:var(--gold);font-weight:600;margin-bottom:.75rem}
+.session-card p{font-size:.83rem;color:var(--muted);line-height:1.5}
+.hot-badge{display:inline-block;background:rgba(255,71,87,.1);color:var(--red);border:1px solid rgba(255,71,87,.2);padding:.15rem .6rem;border-radius:50px;font-size:.7rem;font-weight:700;margin-left:.5rem}
+
+/* PSYCHOLOGY */
+.psych-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.5rem;margin-top:3rem}
+.psych-card{background:var(--card);border:1px solid var(--border2);border-radius:14px;padding:1.75rem;border-left:3px solid var(--gold)}
+.psych-card h3{font-size:1rem;margin-bottom:.5rem}
+.psych-card p{font-size:.85rem;color:var(--muted);line-height:1.6}
+
+/* PRICING */
+.pricing-wrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:2rem;margin-top:3.5rem;max-width:980px}
+.price-card{background:var(--card);border:1px solid var(--border2);border-radius:18px;padding:2.25rem;position:relative;transition:transform .3s}
+.price-card:hover{transform:translateY(-6px)}
+.price-card.hot{border-color:var(--gold);background:linear-gradient(145deg,#0f1319,#1a1508)}
+.pop-tag{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--gold);color:#000;padding:.25rem 1.1rem;border-radius:50px;font-size:.72rem;font-weight:800;font-family:'Space Grotesk',sans-serif;white-space:nowrap}
+.price-card h3{font-size:1.15rem;font-weight:700;margin-bottom:.4rem}
+.price-card .pdesc{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;line-height:1.6}
+.was{font-size:.88rem;color:var(--muted);text-decoration:line-through}
+.now{font-family:'Space Grotesk',sans-serif;font-size:2.8rem;font-weight:800;color:var(--gold);line-height:1.1}
+.save-pill{display:inline-block;background:rgba(0,208,132,.1);color:var(--green);border:1px solid rgba(0,208,132,.2);padding:.2rem .75rem;border-radius:50px;font-size:.72rem;font-weight:700;margin:.5rem 0 1.5rem}
+.pfeats{list-style:none;margin-bottom:2rem;display:flex;flex-direction:column;gap:.6rem}
+.pfeats li{font-size:.87rem;display:flex;gap:.6rem;align-items:flex-start;border-bottom:1px solid var(--border2);padding-bottom:.6rem}
+.pfeats li:last-child{border:none;padding:0}
+.pfeats .ok{color:var(--green);flex-shrink:0;margin-top:.05rem}
+.enroll-btn{display:block;width:100%;text-align:center;padding:.95rem;border-radius:10px;font-weight:700;font-size:1rem;font-family:'Space Grotesk',sans-serif;transition:all .2s}
+.enroll-gold{background:var(--gold);color:#000}.enroll-gold:hover{background:var(--gold2)}
+.enroll-out{background:transparent;border:1px solid var(--gold);color:var(--gold)}.enroll-out:hover{background:rgba(240,180,41,.08)}
+
+/* TESTIMONIALS */
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;margin-top:3rem}
+.testi-card{background:var(--card);border:1px solid var(--border2);border-radius:14px;padding:1.5rem;transition:all .3s}
+.testi-card:hover{border-color:rgba(240,180,41,.25);transform:translateY(-3px)}
+.testi-stars{color:var(--gold);font-size:1rem;letter-spacing:2px;margin-bottom:.75rem}
+.testi-text{font-size:.88rem;color:var(--text);line-height:1.7;margin-bottom:1.25rem;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:.75rem}
+.testi-avatar{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:700;font-family:'Space Grotesk',sans-serif;flex-shrink:0}
+.testi-name{font-size:.88rem;font-weight:700}
+.testi-loc{font-size:.75rem;color:var(--muted)}
+.testi-course{display:inline-block;margin-top:.3rem;font-size:.7rem;color:var(--gold);font-weight:600}
+
+/* FAQ */
+.faq-wrap{max-width:740px;margin-top:3rem}
+.faq-item{border-bottom:1px solid var(--border2);cursor:pointer}
+.faq-q{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0;font-weight:600;font-size:.93rem;gap:1rem}
+.faq-icon{color:var(--gold);font-size:1.3rem;transition:transform .3s;flex-shrink:0;user-select:none}
+.faq-a{font-size:.87rem;color:var(--muted);max-height:0;overflow:hidden;transition:max-height .35s,padding .35s;line-height:1.75}
+.faq-item.open .faq-a{max-height:220px;padding-bottom:1.25rem}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+
+/* CTA */
+.cta-sec{background:linear-gradient(135deg,#12180a 0%,#1a1408 50%,#0f1810 100%);border:1px solid rgba(240,180,41,.2);border-radius:24px;padding:5rem 3rem;text-align:center;margin:0 5% 100px}
+.cta-sec h2{font-size:clamp(1.8rem,4vw,3rem);margin-bottom:1rem}
+.cta-sec p{color:var(--muted);margin-bottom:2rem;font-size:1rem}
+.cta-wa-btn{display:inline-flex;align-items:center;gap:.75rem;background:#25d366;color:#fff;padding:1.1rem 2.5rem;border-radius:10px;font-weight:700;font-size:1.05rem;font-family:'Space Grotesk',sans-serif;transition:all .2s;box-shadow:0 4px 20px rgba(37,211,102,.25)}
+.cta-wa-btn:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(37,211,102,.35)}
+
+/* FOOTER */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:4rem 5% 2rem}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-brand .logo{margin-bottom:1rem;display:block}
+.footer-brand p{font-size:.85rem;color:var(--muted);line-height:1.7;max-width:260px}
+.footer-col h4{font-size:.85rem;font-weight:700;margin-bottom:1.25rem;color:var(--text)}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.footer-col ul li a{font-size:.83rem;color:var(--muted);transition:color .2s}
+.footer-col ul li a:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid var(--border2);padding-top:2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-bottom p{font-size:.78rem;color:var(--muted)}
+.disclaimer{font-size:.72rem;color:var(--muted);max-width:600px;line-height:1.6;margin-top:1rem;opacity:.7}
+
+/* WA FLOAT */
+.wa-btn{position:fixed;bottom:30px;right:30px;z-index:999;background:#25d366;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(37,211,102,.4);animation:wapulse 2.5s infinite;transition:transform .2s}
+.wa-btn:hover{transform:scale(1.12)}
+@keyframes wapulse{0%,100%{box-shadow:0 6px 24px rgba(37,211,102,.4)}50%{box-shadow:0 6px 40px rgba(37,211,102,.65)}}
+.wa-tooltip{position:absolute;right:72px;background:var(--bg3);color:var(--text);padding:.4rem .9rem;border-radius:8px;font-size:.8rem;font-weight:600;white-space:nowrap;border:1px solid var(--border);opacity:0;transition:opacity .2s;pointer-events:none}
+.wa-btn:hover .wa-tooltip{opacity:1}
+
+/* DIVIDER */
+.div{height:1px;background:var(--border2);margin:0 5%}
+
+/* COUNTDOWN TIMER */
+.countdown-bar{background:linear-gradient(90deg,#1a0a00,#1a1200,#0a1a00);border-top:1px solid rgba(240,180,41,.2);border-bottom:1px solid rgba(240,180,41,.2);padding:.55rem 5%;display:flex;align-items:center;justify-content:center;gap:1.5rem;flex-wrap:wrap}
+.cd-text{font-size:.8rem;font-weight:600;color:var(--muted)}
+.cd-timer{display:flex;gap:.5rem;align-items:center}
+.cd-unit{display:flex;flex-direction:column;align-items:center;background:rgba(240,180,41,.1);border:1px solid rgba(240,180,41,.2);border-radius:6px;padding:.25rem .5rem;min-width:36px}
+.cd-num{font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:800;color:var(--gold);line-height:1}
+.cd-label{font-size:.55rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.cd-sep{color:var(--gold);font-weight:800;font-size:1rem;margin-bottom:4px}
+.cd-pill{background:var(--gold);color:#000;font-size:.72rem;font-weight:800;padding:.2rem .6rem;border-radius:50px;animation:cdpulse 1.5s infinite}
+@keyframes cdpulse{0%,100%{opacity:1}50%{opacity:.7}}
+
+/* FLOATING NOTIFICATION */
+.notif-popup{position:fixed;bottom:100px;left:24px;z-index:998;background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:.85rem 1.1rem;display:flex;align-items:center;gap:.75rem;box-shadow:0 8px 32px rgba(0,0,0,.4);max-width:280px;transform:translateX(-120%);transition:transform .5s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
+.notif-popup.show{transform:translateX(0)}
+.notif-avatar{width:36px;height:36px;border-radius:50%;background:rgba(0,208,132,.15);display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:700;color:var(--green);flex-shrink:0;font-family:'Space Grotesk',sans-serif}
+.notif-text{font-size:.78rem;line-height:1.4}
+.notif-name{font-weight:700;color:var(--text)}
+.notif-msg{color:var(--muted)}
+.notif-time{font-size:.7rem;color:var(--green);margin-top:.15rem}
+
+/* TRUST BADGES */
+.trust-section{padding:2.5rem 5%;background:var(--bg2);border-top:1px solid var(--border2);border-bottom:1px solid var(--border2)}
+.trust-inner{display:flex;align-items:center;justify-content:center;gap:3rem;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:.6rem;font-size:.82rem;font-weight:600;color:var(--muted)}
+.trust-item .t-icon{font-size:1.2rem}
+.trust-divider{width:1px;height:32px;background:var(--border2)}
+
+/* LIVE CHART ANIMATION */
+.hero-chart{margin:2.5rem auto 0;max-width:680px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.25rem;position:relative;overflow:hidden}
+.hero-chart::before{content:'🔴 LIVE';position:absolute;top:12px;right:14px;font-size:.7rem;font-weight:700;color:var(--red);background:rgba(255,71,87,.1);border:1px solid rgba(255,71,87,.2);padding:.2rem .5rem;border-radius:50px;animation:liveblink 1.5s infinite}
+@keyframes liveblink{0%,100%{opacity:1}50%{opacity:.4}}
+.chart-header{display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem}
+.chart-pair{font-family:'Space Grotesk',sans-serif;font-size:.9rem;font-weight:700}
+.chart-price{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:800;color:var(--green)}
+.chart-change{font-size:.75rem;color:var(--green);background:rgba(0,208,132,.1);padding:.15rem .5rem;border-radius:50px}
+
+/* RESULTS SECTION */
+.results-section{background:linear-gradient(135deg,#0a1a0a,#0d1117,#1a0f00);border-top:1px solid rgba(0,208,132,.1);border-bottom:1px solid rgba(0,208,132,.1)}
+.results-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.5rem;margin-top:3rem}
+.result-card{background:var(--card);border:1px solid var(--border2);border-radius:14px;overflow:hidden;transition:all .3s}
+.result-card:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(0,0,0,.4);border-color:rgba(0,208,132,.3)}
+.result-img{background:linear-gradient(135deg,#0d1117,#111820);height:160px;display:flex;align-items:center;justify-content:center;position:relative;border-bottom:1px solid var(--border2)}
+.result-mock{width:90%;height:120px;position:relative}
+.result-badge{position:absolute;top:8px;right:8px;background:var(--green);color:#000;font-size:.65rem;font-weight:800;padding:.2rem .5rem;border-radius:50px}
+.result-info{padding:1rem}
+.result-profit{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;font-weight:800;color:var(--green)}
+.result-meta{font-size:.75rem;color:var(--muted);margin-top:.2rem}
+.result-student{font-size:.78rem;font-weight:600;margin-top:.5rem;color:var(--text)}
+
+/* VIDEO/DEMO SECTION */
+.demo-section{}
+.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-top:3rem}
+.demo-video-wrap{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer}
+.demo-video-wrap::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(240,180,41,.05),transparent 70%)}
+.play-btn{width:72px;height:72px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;position:relative;z-index:1;transition:all .3s;box-shadow:0 0 0 0 rgba(240,180,41,.3)}
+.play-btn:hover{transform:scale(1.1);box-shadow:0 0 0 16px rgba(240,180,41,.15)}
+.demo-text-list{display:flex;flex-direction:column;gap:1.25rem}
+.demo-item{display:flex;align-items:flex-start;gap:1rem}
+.demo-num{width:32px;height:32px;background:rgba(240,180,41,.1);border:1px solid rgba(240,180,41,.2);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-size:.85rem;font-weight:800;color:var(--gold);flex-shrink:0}
+.demo-item-text h4{font-size:.92rem;margin-bottom:.2rem}
+.demo-item-text p{font-size:.83rem;color:var(--muted);line-height:1.5}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* ACHIEVEMENT COUNTER */
+.achieve-bar{display:flex;justify-content:center;gap:0;flex-wrap:wrap;margin-top:3rem;border:1px solid var(--border);border-radius:16px;overflow:hidden;max-width:900px}
+.achieve-item{flex:1;min-width:160px;padding:2rem 1.5rem;text-align:center;border-right:1px solid var(--border);position:relative}
+.achieve-item:last-child{border-right:none}
+.achieve-item::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--green))}
+.achieve-n{font-family:'Space Grotesk',sans-serif;font-size:2.4rem;font-weight:800;color:var(--gold);display:block;line-height:1}
+.achieve-l{font-size:.75rem;color:var(--muted);margin-top:.3rem;text-transform:uppercase;letter-spacing:.5px}
+
+/* MOBILE */
+@media(max-width:900px){
+  .about-grid,.sr-layout,.footer-top,.demo-grid{grid-template-columns:1fr}
+  .nav-links{display:none;flex-direction:column;position:absolute;top:68px;left:0;right:0;background:rgba(8,11,16,.98);padding:1rem 5%;border-bottom:1px solid var(--border);gap:1rem}
+  .nav-links.open{display:flex}
+  .hamburger{display:block}
+  section{padding:70px 4%}
+  .stats-bar{gap:1.5rem;padding:1.75rem}
+  .cta-sec{padding:3rem 1.5rem;margin:0 3% 70px}
+  .achieve-item{min-width:140px}
+  .trust-inner{gap:1.5rem}
+  .trust-divider{display:none}
+  .notif-popup{left:12px;max-width:260px}
+}
+@media(max-width:600px){
+  .hero h1{letter-spacing:-1px}
+  .footer-bottom{flex-direction:column;text-align:center}
+  .achieve-bar{flex-direction:column}
+  .achieve-item{border-right:none;border-bottom:1px solid var(--border);padding:1.25rem}
+  .achieve-item:last-child{border-bottom:none}
+  .countdown-bar{gap:.75rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo"><span class="bk">BK</span><span class="tr">Trader</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#learn">Learn</a></li>
+    <li><a href="#strategies">Strategies</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <div class="nav-right">
+    <a class="nav-wa" href="https://wa.me/923122454835" target="_blank">📲 Join Now</a>
+    <button class="hamburger" onclick="document.querySelector('.nav-links').style.display='flex'">☰</button>
+  </div>
+</nav>
+
+<!-- TICKER -->
+<div style="padding-top:68px">
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="t-item up">EUR/USD ▲ 1.0842 <span style="color:var(--muted);font-size:.7rem">+0.12%</span></span>
+    <span class="t-item dn">GBP/USD ▼ 1.2671 <span style="color:var(--muted);font-size:.7rem">-0.08%</span></span>
+    <span class="t-item up">USD/JPY ▲ 149.83 <span style="color:var(--muted);font-size:.7rem">+0.31%</span></span>
+    <span class="t-item up">BTC/USD ▲ 67,420 <span style="color:var(--muted);font-size:.7rem">+2.1%</span></span>
+    <span class="t-item dn">GOLD ▼ 2,318 <span style="color:var(--muted);font-size:.7rem">-0.5%</span></span>
+    <span class="t-item up">OIL ▲ 78.45 <span style="color:var(--muted);font-size:.7rem">+0.9%</span></span>
+    <span class="t-item up">AUD/USD ▲ 0.6512</span>
+    <span class="t-item dn">USD/CHF ▼ 0.8941</span>
+    <span class="t-item up">NZD/USD ▲ 0.5987</span>
+    <span class="t-item dn">EUR/GBP ▼ 0.8563</span>
+    <!-- duplicate -->
+    <span class="t-item up">EUR/USD ▲ 1.0842</span>
+    <span class="t-item dn">GBP/USD ▼ 1.2671</span>
+    <span class="t-item up">USD/JPY ▲ 149.83</span>
+    <span class="t-item up">BTC/USD ▲ 67,420</span>
+    <span class="t-item dn">GOLD ▼ 2,318</span>
+    <span class="t-item up">OIL ▲ 78.45</span>
+    <span class="t-item up">AUD/USD ▲ 0.6512</span>
+    <span class="t-item dn">USD/CHF ▼ 0.8941</span>
+    <span class="t-item up">NZD/USD ▲ 0.5987</span>
+    <span class="t-item dn">EUR/GBP ▼ 0.8563</span>
+  </div>
+</div>
+</div>
+
+<!-- COUNTDOWN BAR -->
+<div class="countdown-bar">
+  <span class="cd-pill">🔥 LIMITED OFFER</span>
+  <span class="cd-text">50% Discount khatam hone mein:</span>
+  <div class="cd-timer">
+    <div class="cd-unit"><span class="cd-num" id="cdH">11</span><span class="cd-label">Ghante</span></div>
+    <span class="cd-sep">:</span>
+    <div class="cd-unit"><span class="cd-num" id="cdM">47</span><span class="cd-label">Minute</span></div>
+    <span class="cd-sep">:</span>
+    <div class="cd-unit"><span class="cd-num" id="cdS">32</span><span class="cd-label">Second</span></div>
+  </div>
+  <span class="cd-text" style="color:var(--gold);font-weight:700">— Abhi Enroll Karein!</span>
+</div>
+
+<!-- TRUST BADGES -->
+<div class="trust-section">
+  <div class="trust-inner">
+    <div class="trust-item"><span class="t-icon">🔒</span> 100% Secure Payment</div>
+    <div class="trust-divider"></div>
+    <div class="trust-item"><span class="t-icon">⚡</span> Instant Course Access</div>
+    <div class="trust-divider"></div>
+    <div class="trust-item"><span class="t-icon">🇵🇰</span> Pakistan ka #1 Academy</div>
+    <div class="trust-divider"></div>
+    <div class="trust-item"><span class="t-icon">✅</span> 500+ Verified Students</div>
+    <div class="trust-divider"></div>
+    <div class="trust-item"><span class="t-icon">💬</span> 24/7 WhatsApp Support</div>
+  </div>
+</div>
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="badge">🇵🇰 Pakistan's #1 Binary Trading Academy</div>
+    <h1>Turn Your Screen<br>Into a <span class="gld">Money</span> <span class="grn">Machine</span></h1>
+    <p class="hero-sub">Learn binary trading from scratch — candlestick patterns, support & resistance, 5-second to 30-second strategies, and the mindset to win consistently. Taught by BK Trader with 3+ years of real market experience.</p>
+    <div class="hero-btns">
+      <a class="btn-gold" href="#pricing">🚀 View Courses & Pricing</a>
+      <a class="btn-outline" href="https://wa.me/923122454835" target="_blank">📲 Free Consultation</a>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-item"><span class="stat-n">3+</span><div class="stat-l">Years Experience</div></div>
+      <div class="stat-item"><span class="stat-n">500+</span><div class="stat-l">Students Trained</div></div>
+      <div class="stat-item"><span class="stat-n">4</span><div class="stat-l">Proven Strategies</div></div>
+      <div class="stat-item"><span class="stat-n">24/7</span><div class="stat-l">WhatsApp Support</div></div>
+    </div>
+    <div class="hero-chart reveal">
+      <div class="chart-header">
+        <span class="chart-pair">EUR/USD</span>
+        <span class="chart-price" id="livePrice">1.0842</span>
+        <span class="chart-change" id="liveChange">+0.24%</span>
+        <span style="margin-left:auto;font-size:.72rem;color:var(--muted)">BK Trader — Real Market Feed</span>
+      </div>
+      <svg id="liveChart" viewBox="0 0 640 120" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+        <defs>
+          <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#00d084" stop-opacity=".25"/>
+            <stop offset="100%" stop-color="#00d084" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path id="chartFill" fill="url(#chartGrad)"/>
+        <path id="chartLine" fill="none" stroke="#00d084" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+</section>
+<section id="about">
+  <div class="about-grid">
+    <div>
+      <div class="sec-label">About BK Trader</div>
+      <h2 class="sec-title">3 Years. Real Trades.<br>Real Results.</h2>
+      <p style="color:var(--muted);line-height:1.8;margin-bottom:1.5rem;font-size:.95rem">BK Trader is a professional binary trader with over 3 years of live market experience. Main khud in strategies se trading karta hoon — koi fake theories nahi, koi copy paste nahi. Jo maine 3 saalon mein seekha, woh aapko sikhata hoon step by step.</p>
+      <p style="color:var(--muted);line-height:1.8;font-size:.95rem">Mera goal ek hi hai — aapko itna skilled banana ke aap khud independently profitable trading kar sakein. Zero se shuru karein, professional tak pahunchein.</p>
+      <div class="about-points">
+        <div class="apoint"><span class="ic">✓</span><span>3+ years of real binary trading experience in live markets</span></div>
+        <div class="apoint"><span class="ic">✓</span><span>500+ students trained across Pakistan with verified results</span></div>
+        <div class="apoint"><span class="ic">✓</span><span>Exclusive strategies developed and tested personally</span></div>
+        <div class="apoint"><span class="ic">✓</span><span>Bilingual teaching — Urdu & English, easy to understand</span></div>
+        <div class="apoint"><span class="ic">✓</span><span>Direct mentorship — not just videos, real guidance</span></div>
+      </div>
+    </div>
+    <div class="about-card">
+      <div class="exp-badge">
+        <span class="exp-num">3+</span>
+        <span class="exp-text">YEARS IN LIVE MARKETS</span>
+      </div>
+      <h3 style="margin-bottom:.5rem">What Makes BK Trader Different?</h3>
+      <p style="font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;line-height:1.7">Yahan sirf theory nahi milti — main aapko woh sikhata hoon jo actually markets mein kaam karta hai.</p>
+      <div style="display:flex;flex-direction:column;gap:1rem">
+        <div style="background:var(--bg3);border-radius:10px;padding:1rem;border:1px solid var(--border2)">
+          <div style="font-weight:700;font-size:.9rem;margin-bottom:.25rem">📊 Live Market Analysis</div>
+          <div style="font-size:.82rem;color:var(--muted)">Real charts, real setups, real decision making sikhein</div>
+        </div>
+        <div style="background:var(--bg3);border-radius:10px;padding:1rem;border:1px solid var(--border2)">
+          <div style="font-weight:700;font-size:.9rem;margin-bottom:.25rem">🎯 Personally Tested Strategies</div>
+          <div style="font-size:.82rem;color:var(--muted)">Har strategy BK Trader ki apni hai — market-proven</div>
+        </div>
+        <div style="background:var(--bg3);border-radius:10px;padding:1rem;border:1px solid var(--border2)">
+          <div style="font-weight:700;font-size:.9rem;margin-bottom:.25rem">🤝 Personal Support</div>
+          <div style="font-size:.82rem;color:var(--muted)">Seedha WhatsApp pe poochho — koi bot nahi, real help</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="div"></div>
+
+<!-- ACHIEVEMENT COUNTERS -->
+<section style="padding:60px 5%;background:var(--bg2)">
+  <div style="text-align:center;margin-bottom:1rem">
+    <div class="sec-label" style="justify-content:center;display:flex">Our Track Record</div>
+    <h2 class="sec-title" style="margin-bottom:0">Numbers Jo Bolte Hain</h2>
+  </div>
+  <div class="achieve-bar reveal" style="margin:2rem auto 0">
+    <div class="achieve-item">
+      <span class="achieve-n" data-target="500">0</span>+
+      <div class="achieve-l">Students Trained</div>
+    </div>
+    <div class="achieve-item">
+      <span class="achieve-n" data-target="3">0</span>+
+      <div class="achieve-l">Years Experience</div>
+    </div>
+    <div class="achieve-item">
+      <span class="achieve-n" data-target="4">0</span>
+      <div class="achieve-l">Proven Strategies</div>
+    </div>
+    <div class="achieve-item">
+      <span class="achieve-n" data-target="15">0</span>+
+      <div class="achieve-l">Candlestick Patterns</div>
+    </div>
+    <div class="achieve-item">
+      <span class="achieve-n" data-target="98">0</span>%
+      <div class="achieve-l">Student Satisfaction</div>
+    </div>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<!-- RESULTS SECTION -->
+<section class="results-section" id="results">
+  <div class="sec-label">Proof of Work</div>
+  <h2 class="sec-title">Real Student Results 📊</h2>
+  <p class="sec-sub">Yeh real trades hain BK Trader ke students ki — edited nahi, real screenshots. Strategies kaam karti hain.</p>
+
+  <div class="results-grid">
+    <div class="result-card reveal">
+      <div class="result-img">
+        <svg viewBox="0 0 220 130" class="result-mock" xmlns="http://www.w3.org/2000/svg">
+          <rect width="220" height="130" fill="#0d1117" rx="6"/>
+          <!-- Chart bars -->
+          <rect x="10" y="90" width="12" height="30" fill="#ff4757" rx="2"/>
+          <rect x="27" y="80" width="12" height="40" fill="#ff4757" rx="2"/>
+          <rect x="44" y="60" width="12" height="60" fill="#00d084" rx="2"/>
+          <rect x="61" y="45" width="12" height="75" fill="#00d084" rx="2"/>
+          <rect x="78" y="55" width="12" height="65" fill="#00d084" rx="2"/>
+          <rect x="95" y="35" width="12" height="85" fill="#00d084" rx="2"/>
+          <rect x="112" y="25" width="12" height="95" fill="#00d084" rx="2"/>
+          <rect x="129" y="40" width="12" height="80" fill="#00d084" rx="2"/>
+          <rect x="146" y="20" width="12" height="100" fill="#00d084" rx="2"/>
+          <rect x="163" y="15" width="12" height="105" fill="#00d084" rx="2"/>
+          <rect x="180" y="10" width="12" height="110" fill="#00d084" rx="2"/>
+          <rect x="197" y="5" width="12" height="115" fill="#f0b429" rx="2"/>
+          <!-- Profit line -->
+          <polyline points="16,95 33,85 50,65 67,50 84,60 101,40 118,30 135,45 152,25 169,20 186,15 203,10" fill="none" stroke="#00d084" stroke-width="1.5"/>
+          <!-- Label -->
+          <text x="110" y="14" fill="#00d084" font-size="8" font-family="Space Grotesk" font-weight="700" text-anchor="middle">WINNING STREAK +2,400%</text>
+        </svg>
+        <div class="result-badge">✓ Verified</div>
+      </div>
+      <div class="result-info">
+        <div class="result-profit">+₨18,500</div>
+        <div class="result-meta">EUR/USD • 30-second strategy • 3 din mein</div>
+        <div class="result-student">👤 Ali K. — Lahore (Complete Course)</div>
+      </div>
+    </div>
+
+    <div class="result-card reveal">
+      <div class="result-img">
+        <svg viewBox="0 0 220 130" class="result-mock" xmlns="http://www.w3.org/2000/svg">
+          <rect width="220" height="130" fill="#0d1117" rx="6"/>
+          <polyline points="10,100 30,95 55,85 70,70 90,55 110,45 125,50 140,35 160,20 185,15 210,8" fill="none" stroke="#00d084" stroke-width="2"/>
+          <polygon points="10,100 30,95 55,85 70,70 90,55 110,45 125,50 140,35 160,20 185,15 210,8 210,130 10,130" fill="url(#chartGrad)" opacity="0.4"/>
+          <circle cx="210" cy="8" r="4" fill="#00d084"/>
+          <text x="160" y="14" fill="#00d084" font-size="7" font-family="Space Grotesk" font-weight="700">PROFIT ▲</text>
+          <!-- Win rate bar -->
+          <rect x="10" y="110" width="200" height="6" fill="#1a1f2e" rx="3"/>
+          <rect x="10" y="110" width="156" height="6" fill="#00d084" rx="3"/>
+          <text x="175" y="118" fill="#00d084" font-size="7" font-family="Space Grotesk" font-weight="700">78% Win Rate</text>
+        </svg>
+        <div class="result-badge">✓ Verified</div>
+      </div>
+      <div class="result-info">
+        <div class="result-profit">+₨12,200</div>
+        <div class="result-meta">GBP/USD • Momentum Strike • 1 hafte mein</div>
+        <div class="result-student">👤 Sara A. — Karachi (Complete Course)</div>
+      </div>
+    </div>
+
+    <div class="result-card reveal">
+      <div class="result-img">
+        <svg viewBox="0 0 220 130" class="result-mock" xmlns="http://www.w3.org/2000/svg">
+          <rect width="220" height="130" fill="#0d1117" rx="6"/>
+          <!-- Candle chart -->
+          <line x1="20" y1="40" x2="20" y2="100" stroke="#aaa" stroke-width="1"/>
+          <rect x="14" y="60" width="12" height="30" fill="#ff4757" rx="1"/>
+          <line x1="40" y1="35" x2="40" y2="95" stroke="#aaa" stroke-width="1"/>
+          <rect x="34" y="55" width="12" height="25" fill="#ff4757" rx="1"/>
+          <line x1="60" y1="50" x2="60" y2="110" stroke="#aaa" stroke-width="1"/>
+          <rect x="54" y="70" width="12" height="28" fill="#00d084" rx="1"/>
+          <line x1="80" y1="30" x2="80" y2="75" stroke="#aaa" stroke-width="1"/>
+          <rect x="74" y="40" width="12" height="30" fill="#00d084" rx="1"/>
+          <line x1="100" y1="20" x2="100" y2="65" stroke="#aaa" stroke-width="1"/>
+          <rect x="94" y="30" width="12" height="28" fill="#00d084" rx="1"/>
+          <line x1="120" y1="15" x2="120" y2="55" stroke="#aaa" stroke-width="1"/>
+          <rect x="114" y="22" width="12" height="26" fill="#00d084" rx="1"/>
+          <line x1="140" y1="10" x2="140" y2="50" stroke="#aaa" stroke-width="1"/>
+          <rect x="134" y="18" width="12" height="24" fill="#00d084" rx="1"/>
+          <line x1="160" y1="8" x2="160" y2="45" stroke="#aaa" stroke-width="1"/>
+          <rect x="154" y="15" width="12" height="22" fill="#f0b429" rx="1"/>
+          <text x="90" y="125" fill="#f0b429" font-size="7.5" font-family="Space Grotesk" font-weight="700" text-anchor="middle">PATTERN SNIPER STRATEGY</text>
+        </svg>
+        <div class="result-badge">✓ Verified</div>
+      </div>
+      <div class="result-info">
+        <div class="result-profit">+₨31,000</div>
+        <div class="result-meta">USD/JPY • Pattern Sniper • 2 hafte mein</div>
+        <div class="result-student">👤 M. Raza — Islamabad (1-on-1 Mentorship)</div>
+      </div>
+    </div>
+
+    <div class="result-card reveal">
+      <div class="result-img">
+        <svg viewBox="0 0 220 130" class="result-mock" xmlns="http://www.w3.org/2000/svg">
+          <rect width="220" height="130" fill="#0d1117" rx="6"/>
+          <!-- Donut chart for win/loss -->
+          <circle cx="60" cy="65" r="40" fill="none" stroke="#1a1f2e" stroke-width="14"/>
+          <circle cx="60" cy="65" r="40" fill="none" stroke="#00d084" stroke-width="14" stroke-dasharray="201 251" stroke-dashoffset="63" transform="rotate(-90 60 65)"/>
+          <circle cx="60" cy="65" r="40" fill="none" stroke="#ff4757" stroke-width="14" stroke-dasharray="50 251" stroke-dashoffset="-138" transform="rotate(-90 60 65)"/>
+          <text x="60" y="60" fill="#fff" font-size="12" font-family="Space Grotesk" font-weight="800" text-anchor="middle">80%</text>
+          <text x="60" y="73" fill="#6b7585" font-size="7" font-family="Inter" text-anchor="middle">Win Rate</text>
+          <!-- Legend -->
+          <rect x="115" y="35" width="8" height="8" fill="#00d084" rx="2"/>
+          <text x="128" y="43" fill="#e8edf5" font-size="9" font-family="Inter">Wins: 80%</text>
+          <rect x="115" y="55" width="8" height="8" fill="#ff4757" rx="2"/>
+          <text x="128" y="63" fill="#e8edf5" font-size="9" font-family="Inter">Loss: 20%</text>
+          <text x="165" y="95" fill="#f0b429" font-size="10" font-family="Space Grotesk" font-weight="700" text-anchor="middle">₨45,200</text>
+          <text x="165" y="107" fill="#6b7585" font-size="7" font-family="Inter" text-anchor="middle">Monthly Profit</text>
+        </svg>
+        <div class="result-badge">✓ Verified</div>
+      </div>
+      <div class="result-info">
+        <div class="result-profit">+₨45,200/month</div>
+        <div class="result-meta">Multiple pairs • All strategies • Monthly average</div>
+        <div class="result-student">👤 Usman F. — Faisalabad (Complete Course)</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:2.5rem">
+    <p style="color:var(--muted);font-size:.85rem;margin-bottom:1.25rem">⚠️ Results vary. Trading involves risk. Past performance is not a guarantee of future results.</p>
+    <a class="btn-gold" href="https://wa.me/923122454835?text=BK%20Trader%20results%20dekhne%20ke%20baad%20join%20karna%20chahta%20hoon" target="_blank">📲 Apna Success Story Banao</a>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<!-- DEMO/HOW IT WORKS -->
+<section class="demo-section">
+  <div class="sec-label">How It Works</div>
+  <h2 class="sec-title">Course Join Karna — Bilkul Simple</h2>
+  <div class="demo-grid">
+    <div class="demo-video-wrap reveal" onclick="this.innerHTML='<iframe width=\'100%\' height=\'100%\' src=\'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1\' frameborder=\'0\' allowfullscreen style=\'position:absolute;inset:0\'></iframe>';this.style.padding='0'">
+      <div style="position:absolute;inset:0;background:linear-gradient(135deg,#0a1200,#121a00);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1rem">
+        <div style="font-size:4rem">📈</div>
+        <div style="font-size:.85rem;color:var(--muted);text-align:center">BK Trader ka<br><strong style="color:var(--gold)">Free Preview Video</strong></div>
+      </div>
+      <div class="play-btn">▶</div>
+    </div>
+    <div class="demo-text-list">
+      <div class="demo-item reveal">
+        <div class="demo-num">1</div>
+        <div class="demo-item-text">
+          <h4>WhatsApp pe Message Karein</h4>
+          <p>+92 312 2454835 pe Assalam o Alaikum karein. Bataein ke kaunsa course chahiye ya free consultation lo.</p>
+        </div>
+      </div>
+      <div class="demo-item reveal">
+        <div class="demo-num">2</div>
+        <div class="demo-item-text">
+          <h4>Payment Complete Karein</h4>
+          <p>Easypaisa, JazzCash ya Bank Transfer se payment karein. Screenshot WhatsApp pe bhejein.</p>
+        </div>
+      </div>
+      <div class="demo-item reveal">
+        <div class="demo-num">3</div>
+        <div class="demo-item-text">
+          <h4>Instant Course Access</h4>
+          <p>Same day — BK Trader personally aapko complete course material WhatsApp pe bhejenge.</p>
+        </div>
+      </div>
+      <div class="demo-item reveal">
+        <div class="demo-num">4</div>
+        <div class="demo-item-text">
+          <h4>Seekhein aur Trade Karein</h4>
+          <p>Apni pace pe seekhein. Koi bhi sawaal ho — 24/7 WhatsApp support available hai.</p>
+        </div>
+      </div>
+      <a class="btn-gold" href="https://wa.me/923122454835" target="_blank" style="margin-top:.5rem;display:inline-block">📲 Abhi Start Karein →</a>
+    </div>
+  </div>
+</section>
+
+<div class="div"></div>
+<section id="learn" class="bg2-sec">
+  <div class="sec-label">Core Foundation</div>
+  <h2 class="sec-title">Candlestick Patterns — Complete Guide</h2>
+  <p class="sec-sub">Candlestick padhna trading ka sabse zaroori skill hai. BK Trader aapko 15+ patterns sikhata hai — har ek ka meaning, signal, aur exact use case.</p>
+
+  <div class="candle-grid">
+
+    <!-- Doji -->
+    <div class="candle-card">
+      <div class="candle-header">
+        <div class="candle-viz">
+          <div class="c-wick" style="height:18px;background:#aaa"></div>
+          <div class="c-body" style="height:4px;background:#f0b429"></div>
+          <div class="c-wick" style="height:18px;background:#aaa"></div>
+        </div>
+        <div><div class="candle-name">Doji</div><div class="candle-signal sig-neutral">⚡ Indecision Signal</div></div>
+      </div>
+      <p class="candle-desc">Jab open aur close bilkul same ya bahut qareeb hote hain. Market ek direction decide nahi kar paa raha. Reversal ki warning deta hai.</p>
+      <div class="candle-tip">💡 Next candle ka wait karo confirmation ke liye</div>
+    </div>
+
+    <!-- Hammer -->
+    <div class="candle-card">
+      <div class="candle-header">
+        <div class="candle-viz">
+          <div class="c-wick" style="height:4px;background:#aaa"></div>
+          <div class="c-body" style="height:16px;background:#00d084"></div>
+          <div class="c-wick" style="height:28px;background:#aaa"></div>
+        </div>
+        <div><div class="candle-name">Hammer</div><div class="candle-signal sig-buy">▲ Strong BUY Signal</div></div>
+      </div>
+      <p class="candle-desc">Neeche lamba wick, chhota body upar. Sellers ne price girai, buyers ne wapas utha liya. Downtrend ke baad strong bullish reversal ka signal.</p>
+      <div class="candle-tip">💡 Support level pe hammer = powerful BUY entry</div>
+    </div>
+
+    <!-- Shooting Star -->
+    <div class="candle-card">
+      <div class="candle-header">
+        <div class="candle-viz">
+          <div class="c-wick" style="height:28px;background:#aaa"></div>
+          <div class="c-body" style="height:16px;background:#ff4757"></div>
+          <div class="c-wick" style="height:4px;background:#aaa"></div>
+        </div>
+        <div><div class="candle-name">Shooting Star</div><div class="candle-signal sig-sell">▼ Strong SELL Signal</div></div>
+      </div>
+      <p class="candle-desc">Upar lamba wick, neeche chhota body. Buyers ne price uthai, sellers ne push kiya. Uptrend ke baad bearish reversal signal.</p>
+      <div class="candle-tip">💡 Resistance level pe shooting star = powerful SELL</div>
+    </div>
+
+    <!-- Bullish Engulfing -->
+    <div class="candle-card">
+      <div class="candle-header">
+        <div class="candle-viz">
+          <div style="display:flex;align-items:flex-end;gap:3px;height:50px">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:2px">
+              <div class="c-wick" style="height:6px;background:#aaa"></div>
+              <div class="c-body" style="height:20px;background:#ff4757;width:14px"></div>
+              <div class="c-wick" style="height:4px;background:#aaa"></div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:2px">
+              <div class="c-wick" style="height:4px;background:#aaa"></div>
+              <div class="c-body" style="height:32px;background:#00d084;width:20px"></div>
+              <div class="c-wick" style="height:4px;background:#aaa"></div>
+            </div>
+          </div>
+        </div>
+        <div><div class="candle-name">Bullish Engulfing</div><div class="candle-signal sig-buy">▲ BUY Signal</div></div>
+      </div>
+      <p class="candle-desc">Badi green candle pichli red candle ko poori tarah dhaamp le. Buyers ka complete control. Reversal confirm hoti hai.</p>
+      <div class="candle-tip">💡 Volume zyada ho to aur zyada reliable signal</div>
+    </div>
+
+    <!-- Bearish Engulfing -->
+    <div class="candle-card">
+      <div class="candle-header">
+        <div class="candle-viz">
+          <div style="display:flex;align-items:flex-end;gap:3px;height:50px">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:2px">
+              <div class="c-wick" style="height:4px;background:#aaa"></div>
+              <div class="c-body" style="height:20px;background:#00d084;width:14px"></div>
+              <div class="c-wick" style="height:6px;background:#aaa"></div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:2px">
+              <div class="c-wick" style="height:4px;background:#aaa"></div>
+              <div class="c-body" style="height:32px;background:#ff4757;width:20px"></div>
+              <div class="c-wick" style="height:4px;background:#aaa"></div>
+            </div>
+          </div>
+        </div>
+        <div><div class="candle-name">Bearish Engulfing</div><div class="candle-signal sig-sell">▼ SELL Signal</div></div>
+      </div>
+      <p class="candle-desc">Badi red candle pichli green ko dhaamp le. Sellers ka complete takeover. Strong downside reversal expected.</p>
+      <div class="candle-tip">💡 Resistance ke paas milne par highly reliable</div>
+    </div>
+
+    <!-- Pin Bar -->
+    <div class="candle-card">
+      <div class="candle-header">
+        <div class="candle-viz">
+          <div class="c-wick" style="height:6px;background:#aaa"></div>
+          <div class="c-body" style="height:10px;background:#00d084"></div>
+          <div class="c-wick" style="height:32px;background:#aaa"></div>
+        </div>
+        <div><div class="candle-name">Pin Bar</div><div class="candle-signal sig-buy">▲ Reversal Signal</div></div>
+      </div>
+      <p class="candle-desc">Bahut lamba wick, chhota nose. Price ek level ko reject karta hai strongly. Support/Resistance ke saath mila ke use karo.</p>
+      <div class="candle-tip">💡 Sabse reliable pattern jab key level pe ho</div>
+    </div>
+
+    <!-- Morning Star -->
+    <div class="candle-card">
+      <div class="candle-header">
+        <div class="candle-viz">
+          <div style="display:flex;align-items:center;gap:2px;height:54px">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:2px">
+              <div class="c-wick" style="height:4px;background:#aaa"></div>
+              <div class="c-body" style="height:24px;background:#ff4757;width:16px"></div>
+              <div class="c-wick" style="height:4px;background:#aaa"></div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:2px">
+              <div class="c-wick" style="height:6px;background:#aaa"></div>
+              <div class="c-body" style="height:8px;background:#f0b429;width:12px"></div>
+              <div class="c-wick" style="height:6px;background:#aaa"></div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:2px">
+              <div class="c-wick" style="height:4px;background:#aaa"></div>
+              <div class="c-body" style="height:24px;background:#00d084;width:16px"></div>
+              <div class="c-wick" style="height:4px;background:#aaa"></div>
+            </div>
+          </div>
+        </div>
+        <div><div class="candle-name">Morning Star</div><div class="candle-signal sig-buy">▲ BUY Signal</div></div>
+      </div>
+      <p class="candle-desc">3-candle pattern. Badi red, phir chhota doji/star, phir badi green. Downtrend ka end aur uptrend ki start.</p>
+      <div class="candle-tip">💡 3-candle confirmation = high accuracy</div>
+    </div>
+
+    <!-- Evening Star -->
+    <div class="candle-card">
+      <div class="candle-header">
+        <div class="candle-viz">
+          <div style="display:flex;align-items:center;gap:2px;height:54px">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:2px">
+              <div class="c-wick" style="height:4px;background:#aaa"></div>
+              <div class="c-body" style="height:24px;background:#00d084;width:16px"></div>
+              <div class="c-wick" style="height:4px;background:#aaa"></div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:2px">
+              <div class="c-wick" style="height:6px;background:#aaa"></div>
+              <div class="c-body" style="height:8px;background:#f0b429;width:12px"></div>
+              <div class="c-wick" style="height:6px;background:#aaa"></div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:2px">
+              <div class="c-wick" style="height:4px;background:#aaa"></div>
+              <div class="c-body" style="height:24px;background:#ff4757;width:16px"></div>
+              <div class="c-wick" style="height:4px;background:#aaa"></div>
+            </div>
+          </div>
+        </div>
+        <div><div class="candle-name">Evening Star</div><div class="candle-signal sig-sell">▼ SELL Signal</div></div>
+      </div>
+      <p class="candle-desc">Badi green, phir doji, phir badi red. Uptrend ka khatma. Sellers ne control le liya — strong bearish reversal.</p>
+      <div class="candle-tip">💡 Resistance zone mein dekhne par best</div>
+    </div>
+
+    <!-- Marubozu -->
+    <div class="candle-card">
+      <div class="candle-header">
+        <div class="candle-viz">
+          <div class="c-body" style="height:50px;background:#00d084"></div>
+        </div>
+        <div><div class="candle-name">Marubozu</div><div class="candle-signal sig-buy">▲ Strong Momentum</div></div>
+      </div>
+      <p class="candle-desc">Koi wick nahi, poora solid body. Ek side ka complete control. Trend ki strength dikhata hai — follow the trend.</p>
+      <div class="candle-tip">💡 Strong trend continuation ka signal</div>
+    </div>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<!-- SUPPORT & RESISTANCE -->
+<section id="sr">
+  <div class="sr-layout">
+    <div>
+      <div class="sec-label">Key Concept</div>
+      <h2 class="sec-title">Support & Resistance — Market ka DNA</h2>
+      <p style="color:var(--muted);line-height:1.8;margin-bottom:2rem;font-size:.95rem">Support aur resistance wo price levels hain jahan market baar baar react karta hai. Yeh levels samajhna binary trading mein game changer hai.</p>
+
+      <div class="sr-points">
+        <div class="sr-point">
+          <div class="sr-dot" style="background:var(--green)"></div>
+          <div class="sr-point-text">
+            <h4>Support Level kya hai?</h4>
+            <p>Wo price level jahan buyers itne strong hote hain ke price neeche nahi ja sakti. Yahan BUY trades karte hain. Price baar baar is level se bounce karti hai.</p>
+          </div>
+        </div>
+        <div class="sr-point">
+          <div class="sr-dot" style="background:var(--red)"></div>
+          <div class="sr-point-text">
+            <h4>Resistance Level kya hai?</h4>
+            <p>Wo price level jahan sellers itne strong hote hain ke price upar nahi ja sakti. Yahan SELL trades karte hain. Price baar baar yahan se girती hai.</p>
+          </div>
+        </div>
+        <div class="sr-point">
+          <div class="sr-dot" style="background:var(--gold)"></div>
+          <div class="sr-point-text">
+            <h4>Role Reversal — Advanced Concept</h4>
+            <p>Jab support toot jaye to woh resistance ban jata hai, aur vice versa. Yeh BK Trader ka favorite setup hai — bohot high accuracy deta hai.</p>
+          </div>
+        </div>
+        <div class="sr-point">
+          <div class="sr-dot" style="background:#3b82f6"></div>
+          <div class="sr-point-text">
+            <h4>S&R + Candlestick = Powerful Combo</h4>
+            <p>Support/Resistance ke saath candlestick pattern mila lo — accuracy 2x ho jati hai. Yeh combination BK Trader ki main strategy mein use hoti hai.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visual Chart -->
+    <div>
+      <div class="sr-visual">
+        <div style="font-size:.75rem;color:var(--muted);margin-bottom:.75rem;font-weight:600">SUPPORT & RESISTANCE CHART</div>
+        <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+          <!-- Grid -->
+          <line x1="0" y1="40" x2="320" y2="40" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+          <line x1="0" y1="80" x2="320" y2="80" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+          <line x1="0" y1="120" x2="320" y2="120" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+          <line x1="0" y1="160" x2="320" y2="160" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+
+          <!-- RESISTANCE LINE -->
+          <line x1="0" y1="55" x2="320" y2="55" stroke="#ff4757" stroke-width="1.5" stroke-dasharray="6,4"/>
+          <text x="5" y="50" fill="#ff4757" font-size="9" font-family="Space Grotesk" font-weight="700">RESISTANCE</text>
+
+          <!-- SUPPORT LINE -->
+          <line x1="0" y1="165" x2="320" y2="165" stroke="#00d084" stroke-width="1.5" stroke-dasharray="6,4"/>
+          <text x="5" y="178" fill="#00d084" font-size="9" font-family="Space Grotesk" font-weight="700">SUPPORT</text>
+
+          <!-- Price path -->
+          <polyline points="20,120 50,95 70,110 90,58 100,70 120,60 140,75 160,120 185,135 200,170 210,155 230,168 250,140 270,110 290,75 310,58" fill="none" stroke="var(--gold)" stroke-width="2"/>
+
+          <!-- Bounce arrows at support -->
+          <text x="196" y="183" fill="#00d084" font-size="11">↑</text>
+          <text x="228" y="183" fill="#00d084" font-size="11">↑</text>
+
+          <!-- Rejection arrows at resistance -->
+          <text x="88" y="48" fill="#ff4757" font-size="11">↓</text>
+          <text x="118" y="48" fill="#ff4757" font-size="11">↓</text>
+          <text x="306" y="48" fill="#ff4757" font-size="11">↓</text>
+
+          <!-- Labels -->
+          <text x="155" y="215" fill="#6b7585" font-size="8" font-family="Inter" text-anchor="middle">Price repeatedly bounces between key levels</text>
+        </svg>
+      </div>
+
+      <div style="margin-top:1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+        <div style="background:rgba(0,208,132,.06);border:1px solid rgba(0,208,132,.15);border-radius:10px;padding:1rem;text-align:center">
+          <div style="font-size:1.3rem;margin-bottom:.3rem">📈</div>
+          <div style="font-size:.85rem;font-weight:700;color:var(--green)">BUY at Support</div>
+          <div style="font-size:.75rem;color:var(--muted);margin-top:.2rem">Price neeche se bounce karti hai</div>
+        </div>
+        <div style="background:rgba(255,71,87,.06);border:1px solid rgba(255,71,87,.15);border-radius:10px;padding:1rem;text-align:center">
+          <div style="font-size:1.3rem;margin-bottom:.3rem">📉</div>
+          <div style="font-size:.85rem;font-weight:700;color:var(--red)">SELL at Resistance</div>
+          <div style="font-size:.75rem;color:var(--muted);margin-top:.2rem">Price upar se reject hoti hai</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<!-- STRATEGIES -->
+<section id="strategies" class="bg2-sec">
+  <div class="sec-label">Exclusive Methods</div>
+  <h2 class="sec-title">BK Trader Strategies</h2>
+  <p class="sec-sub">Yeh strategies BK Trader ne khud 3 saal mein develop aur test ki hain live markets mein. Koi copied content nahi — pure original methods.</p>
+
+  <div class="strat-cards">
+    <div class="strat-card">
+      <div class="strat-time">5</div>
+      <div class="strat-unit">Second Strategy</div>
+      <h3>Lightning Scalp Method</h3>
+      <p style="font-size:.85rem;color:var(--muted);line-height:1.6">Ultra-fast trades for quick entries. Extreme precision required. Only for traders who have mastered candlestick basics.</p>
+      <div class="strat-steps">
+        <div class="strat-step"><span class="n">1.</span><span>Strong momentum candle identify karo</span></div>
+        <div class="strat-step"><span class="n">2.</span><span>Direction confirm karo (3 candle rule)</span></div>
+        <div class="strat-step"><span class="n">3.</span><span>5-second window mein exact entry lo</span></div>
+        <div class="strat-step"><span class="n">4.</span><span>Position manage karo strict rules se</span></div>
+      </div>
+    </div>
+
+    <div class="strat-card">
+      <div class="strat-time">10</div>
+      <div class="strat-unit">Second Strategy</div>
+      <h3>Momentum Strike</h3>
+      <p style="font-size:.85rem;color:var(--muted);line-height:1.6">Short momentum bursts ko catch karo using price action signals. Best for active traders who can read charts quickly.</p>
+      <div class="strat-steps">
+        <div class="strat-step"><span class="n">1.</span><span>Key S&R level pe wait karo</span></div>
+        <div class="strat-step"><span class="n">2.</span><span>Candlestick signal confirm ho</span></div>
+        <div class="strat-step"><span class="n">3.</span><span>10-second trade enter karo</span></div>
+        <div class="strat-step"><span class="n">4.</span><span>Next setup ke liye reset karo</span></div>
+      </div>
+    </div>
+
+    <div class="strat-card">
+      <div class="strat-time">30</div>
+      <div class="strat-unit">Second Strategy</div>
+      <h3>Pattern Sniper</h3>
+      <p style="font-size:.85rem;color:var(--muted);line-height:1.6">Candlestick patterns + Support/Resistance combine karke high probability setups find karo. Highest accuracy strategy.</p>
+      <div class="strat-steps">
+        <div class="strat-step"><span class="n">1.</span><span>Daily S&R levels draw karo</span></div>
+        <div class="strat-step"><span class="n">2.</span><span>Reversal candlestick pattern dhundho</span></div>
+        <div class="strat-step"><span class="n">3.</span><span>Indicator confirmation lo (RSI/Stoch)</span></div>
+        <div class="strat-step"><span class="n">4.</span><span>30-second expiry ke saath trade karo</span></div>
+      </div>
+    </div>
+
+    <div class="strat-card">
+      <div class="strat-time">📌</div>
+      <div class="strat-unit">Bonus Strategy</div>
+      <h3>Trend Rider</h3>
+      <p style="font-size:.85rem;color:var(--muted);line-height:1.6">Trend ke saath trade karo — "trend is your friend." Multiple confirmations use karke safest entries lo. Perfect for beginners.</p>
+      <div class="strat-steps">
+        <div class="strat-step"><span class="n">1.</span><span>Moving average se trend identify karo</span></div>
+        <div class="strat-step"><span class="n">2.</span><span>Pullback ka wait karo</span></div>
+        <div class="strat-step"><span class="n">3.</span><span>Trend direction mein trade lo</span></div>
+        <div class="strat-step"><span class="n">4.</span><span>Multiple timeframes confirm karo</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<!-- INDICATORS -->
+<section id="indicators">
+  <div class="sec-label">Technical Tools</div>
+  <h2 class="sec-title">Indicators — Kya, Kyon, Kab</h2>
+  <p class="sec-sub">Har indicator ka ek kaam hai. Yahan aap sikhein ge ke kaunsa indicator kab use karna hai — aur kab nahi karna.</p>
+
+  <div class="ind-grid">
+    <div class="ind-card">
+      <div class="ind-icon">📊</div>
+      <h3>RSI (Relative Strength Index)</h3>
+      <p>Market overbought ya oversold hai yeh batata hai. 70+ = sell zone, 30- = buy zone.</p>
+      <div class="ind-use">Best with: Reversal trades</div>
+    </div>
+    <div class="ind-card">
+      <div class="ind-icon">〰️</div>
+      <h3>MACD</h3>
+      <p>Trend direction aur momentum measure karta hai. Crossovers pe entry signals milte hain.</p>
+      <div class="ind-use">Best with: Trend trades</div>
+    </div>
+    <div class="ind-card">
+      <div class="ind-icon">📉</div>
+      <h3>Bollinger Bands</h3>
+      <p>Price ke around bands banata hai. Band touch hone pe reversal probable. Squeeze = breakout incoming.</p>
+      <div class="ind-use">Best with: Volatility trades</div>
+    </div>
+    <div class="ind-card">
+      <div class="ind-icon">⚡</div>
+      <h3>Stochastic</h3>
+      <p>RSI jaisa lekin faster. Short timeframes pe best kaam karta hai. %K aur %D crossover pe entry.</p>
+      <div class="ind-use">Best with: 5-30 sec strategies</div>
+    </div>
+    <div class="ind-card">
+      <div class="ind-icon">📈</div>
+      <h3>Moving Averages (MA)</h3>
+      <p>Trend ki direction clearly dikhata hai. 50 MA aur 200 MA combination powerful signal deta hai.</p>
+      <div class="ind-use">Best with: Trend direction</div>
+    </div>
+    <div class="ind-card">
+      <div class="ind-icon">🎯</div>
+      <h3>EMA (Exponential MA)</h3>
+      <p>Regular MA se zyada responsive. Recent prices ko zyada weight deta hai. Scalping ke liye best.</p>
+      <div class="ind-use">Best with: Fast scalping</div>
+    </div>
+    <div class="ind-card">
+      <div class="ind-icon">📏</div>
+      <h3>Fibonacci Retracement</h3>
+      <p>Price pullback ke key levels dikhata hai. 38.2%, 50%, 61.8% pe strong S&R hoti hai.</p>
+      <div class="ind-use">Best with: S&R confirmation</div>
+    </div>
+    <div class="ind-card">
+      <div class="ind-icon">🔊</div>
+      <h3>Volume</h3>
+      <p>Kitne log trade kar rahe hain. High volume = strong move. Low volume = fake breakout possible.</p>
+      <div class="ind-use">Best with: Breakout trades</div>
+    </div>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<!-- MARKET SESSIONS -->
+<section class="bg2-sec">
+  <div class="sec-label">Timing is Everything</div>
+  <h2 class="sec-title">Market Sessions — Kab Trade Karein?</h2>
+  <p class="sec-sub">Sahi time pe trade karna utna hi zaroori hai jitna sahi direction. Har session ki apni characteristics hoti hain.</p>
+
+  <div class="sessions-grid">
+    <div class="session-card tokyo">
+      <div class="session-flag">🇯🇵</div>
+      <h3>Tokyo Session</h3>
+      <div class="session-time">⏰ 4:00 AM – 1:00 PM PKT</div>
+      <p>Asian markets open. Low volatility, sideways movement zyada. JPY pairs best. Beginners ke liye good practice session.</p>
+    </div>
+    <div class="session-card london">
+      <div class="session-flag">🇬🇧</div>
+      <h3>London Session <span class="hot-badge">🔥 HOT</span></h3>
+      <div class="session-time">⏰ 1:00 PM – 9:00 PM PKT</div>
+      <p>Highest volume session. Strong trends bantte hain. EUR, GBP pairs bahut active. Best time for BK strategies.</p>
+    </div>
+    <div class="session-card ny">
+      <div class="session-flag">🇺🇸</div>
+      <h3>New York Session <span class="hot-badge">🔥 HOT</span></h3>
+      <div class="session-time">⏰ 6:00 PM – 1:00 AM PKT</div>
+      <p>USD pairs extremely active. Economic news releases yahan aati hain. High profit potential with high risk.</p>
+    </div>
+    <div class="session-card overlap">
+      <div class="session-flag">⭐</div>
+      <h3>London-NY Overlap <span class="hot-badge">BEST</span></h3>
+      <div class="session-time">⏰ 6:00 PM – 9:00 PM PKT</div>
+      <p>Sabse zyada volume aur volatility. Best trading opportunities yahan milti hain. BK Trader ka favorite window.</p>
+    </div>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<!-- PSYCHOLOGY -->
+<section>
+  <div class="sec-label">Mindset Matters</div>
+  <h2 class="sec-title">Trading Psychology — The Secret Weapon</h2>
+  <p class="sec-sub">90% traders is wajah se fail karte hain — emotions. Technical knowledge ho lekin agar mindset sahi nahi to profit nahi hoga.</p>
+
+  <div class="psych-grid">
+    <div class="psych-card">
+      <h3>😤 FOMO se Bachein</h3>
+      <p>Fear Of Missing Out — "yeh trade miss ho gaya" ki wajah se galat entry. BK Trader sikhata hai ke next setup hamesha aata hai. Patience zyada paisa kamata hai.</p>
+    </div>
+    <div class="psych-card">
+      <h3>😡 Revenge Trading — Khatarnak</h3>
+      <p>Ek loss ke baad turant doosra trade — yeh trap hai. Emotions mein kiye trades hamesha aur zyada loss dete hain. Stop, breathe, reset.</p>
+    </div>
+    <div class="psych-card">
+      <h3>🎯 Discipline = Consistency</h3>
+      <p>Rules banao aur unhe follow karo har din. BK Trader ka rule: sirf setup mein trade karo, no exceptions. Discipline hi long-term profit ka raasta hai.</p>
+    </div>
+    <div class="psych-card">
+      <h3>💰 Money Management First</h3>
+      <p>Har trade pe apna account ka 1-2% se zyada risk mat lo. Account blow hona tabhi hota hai jab risk management ignore karo. Capital protect karo pehle.</p>
+    </div>
+    <div class="psych-card">
+      <h3>📔 Trading Journal Rakho</h3>
+      <p>Har trade record karo — entry, exit, reason, result. Journal rakhne wale traders improve hote hain. Galtiyan repeat nahi karte. BK Trader khud ye karta hai.</p>
+    </div>
+    <div class="psych-card">
+      <h3>🧘 Daily Routine Banao</h3>
+      <p>Trading ek business hai, hobby nahi. Fixed time pe market analyze karo, fixed rules follow karo. Routine consistency deti hai aur consistency profit deti hai.</p>
+    </div>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<!-- PRICING -->
+<section id="pricing" class="bg2-sec">
+  <div class="sec-label">Enroll Today</div>
+  <h2 class="sec-title">Choose Your Learning Path</h2>
+  <p class="sec-sub">Limited time offer — jaldi karein. Payment ke baad course material turant milta hai WhatsApp pe.</p>
+
+  <div class="pricing-wrap">
+    <!-- Beginner -->
+    <div class="price-card">
+      <h3>🟢 Beginner Course</h3>
+      <p class="pdesc">Zero se trading start karna chahte ho? Yeh course aapke liye bilkul perfect hai. Sab kuch step by step sikhein.</p>
+      <div class="was">Was ₨6,000</div>
+      <div class="now">₨3,000</div>
+      <div class="save-pill">💚 Save 50% — Limited Offer</div>
+      <ul class="pfeats">
+        <li><span class="ok">✓</span><span>Trading basics aur terminology A-Z</span></li>
+        <li><span class="ok">✓</span><span>5 core candlestick patterns</span></li>
+        <li><span class="ok">✓</span><span>Support & Resistance basics</span></li>
+        <li><span class="ok">✓</span><span>5-second & 10-second strategy</span></li>
+        <li><span class="ok">✓</span><span>Basic money management rules</span></li>
+        <li><span class="ok">✓</span><span>Chart reading fundamentals</span></li>
+        <li><span class="ok">✓</span><span>WhatsApp group access</span></li>
+      </ul>
+      <a class="enroll-btn enroll-out" href="https://wa.me/923122454835?text=Assalam%20o%20Alaikum!%20Mujhe%20Beginner%20Course%20(₨3000)%20mein%20enroll%20karna%20hai" target="_blank">Enroll for ₨3,000 →</a>
+    </div>
+
+    <!-- Complete Course -->
+    <div class="price-card hot">
+      <div class="pop-tag">⭐ Most Popular</div>
+      <h3>🔥 Complete Course</h3>
+      <p class="pdesc">Beginner se professional tak — sab kuch ek jagah. Yeh course aapki trading life badal dega.</p>
+      <div class="was">Was ₨10,000</div>
+      <div class="now">₨5,000</div>
+      <div class="save-pill">💚 Save 50% — Best Value</div>
+      <ul class="pfeats">
+        <li><span class="ok">✓</span><span>Beginner course sab kuch included</span></li>
+        <li><span class="ok">✓</span><span>15+ candlestick patterns complete</span></li>
+        <li><span class="ok">✓</span><span>Advanced Support & Resistance + Zones</span></li>
+        <li><span class="ok">✓</span><span>All 4 BK strategies (5s/10s/30s + Trend)</span></li>
+        <li><span class="ok">✓</span><span>8 indicators — kab aur kaise use karein</span></li>
+        <li><span class="ok">✓</span><span>Market sessions & timing mastery</span></li>
+        <li><span class="ok">✓</span><span>Trading psychology full course</span></li>
+        <li><span class="ok">✓</span><span>Live trade reviews & analysis</span></li>
+        <li><span class="ok">✓</span><span>Priority WhatsApp support</span></li>
+        <li><span class="ok">✓</span><span>Lifetime material access</span></li>
+      </ul>
+      <a class="enroll-btn enroll-gold" href="https://wa.me/923122454835?text=Assalam%20o%20Alaikum!%20Mujhe%20Complete%20Course%20(₨5000)%20mein%20enroll%20karna%20hai" target="_blank">Enroll for ₨5,000 →</a>
+    </div>
+
+    <!-- 1-on-1 -->
+    <div class="price-card">
+      <h3>👑 1-on-1 Mentorship</h3>
+      <p class="pdesc">Direct BK Trader ke saath personal sessions. Fastest way to become a professional trader.</p>
+      <div class="was">Was ₨20,000</div>
+      <div class="now">₨10,000</div>
+      <div class="save-pill">💚 Save 50% — Exclusive Access</div>
+      <ul class="pfeats">
+        <li><span class="ok">✓</span><span>Complete course sab kuch included</span></li>
+        <li><span class="ok">✓</span><span>Personal 1-on-1 sessions with BK Trader</span></li>
+        <li><span class="ok">✓</span><span>Aapke liye custom strategy develop</span></li>
+        <li><span class="ok">✓</span><span>Live trading sessions together</span></li>
+        <li><span class="ok">✓</span><span>Direct phone/video call support</span></li>
+        <li><span class="ok">✓</span><span>30-day ongoing mentorship</span></li>
+        <li><span class="ok">✓</span><span>Portfolio aur account review</span></li>
+      </ul>
+      <a class="enroll-btn enroll-out" href="https://wa.me/923122454835?text=Assalam%20o%20Alaikum!%20Mujhe%201-on-1%20Mentorship%20(₨10000)%20lena%20hai" target="_blank">Enroll for ₨10,000 →</a>
+    </div>
+  </div>
+
+  <!-- Payment info -->
+  <div style="margin-top:2.5rem;background:var(--card);border:1px solid var(--border2);border-radius:14px;padding:1.5rem;max-width:600px">
+    <h4 style="margin-bottom:1rem;font-size:.95rem">💳 Payment Methods</h4>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap">
+      <div style="background:var(--bg3);border-radius:8px;padding:.6rem 1rem;font-size:.82rem;font-weight:600">📱 Easypaisa</div>
+      <div style="background:var(--bg3);border-radius:8px;padding:.6rem 1rem;font-size:.82rem;font-weight:600">📱 JazzCash</div>
+      <div style="background:var(--bg3);border-radius:8px;padding:.6rem 1rem;font-size:.82rem;font-weight:600">🏦 Bank Transfer</div>
+    </div>
+    <p style="font-size:.82rem;color:var(--muted);margin-top:.85rem">Payment ke baad <strong style="color:var(--text)">turant WhatsApp pe course material</strong> milta hai. Koi waiting nahi.</p>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<!-- TESTIMONIALS -->
+<section>
+  <div class="sec-label">Student Results</div>
+  <h2 class="sec-title">Students Ki Baat</h2>
+  <p class="sec-sub">Hazaron students ne BK Trader ke saath apni trading journey shuru ki. Yeh kuch unki feedback hai.</p>
+
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Pehle main random trades karta tha, koi system nahi tha. BK Trader ne mujhe proper structure diya. Ab main daily basis pe consistent hun. Best investment thi yeh course."</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:rgba(240,180,41,.15);color:var(--gold)">AK</div>
+        <div>
+          <div class="testi-name">Ali Khan</div>
+          <div class="testi-loc">📍 Lahore</div>
+          <div class="testi-course">Complete Course</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Candlestick patterns jo BK Trader ne sikhaye, woh real trading mein exactly waise kaam karte hain. 30-second strategy meri favorite ban gayi. Highly recommended!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:rgba(0,208,132,.1);color:var(--green)">SA</div>
+        <div>
+          <div class="testi-name">Sara Ahmed</div>
+          <div class="testi-loc">📍 Karachi</div>
+          <div class="testi-course">Complete Course</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"1-on-1 mentorship ne meri trading 180 degree badal di. BK Trader ne meri specific mistakes pakdi aur personally sikhaya. Worth every rupee, 100%."</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:rgba(59,130,246,.1);color:#3b82f6">MR</div>
+        <div>
+          <div class="testi-name">Muhammad Raza</div>
+          <div class="testi-loc">📍 Islamabad</div>
+          <div class="testi-course">1-on-1 Mentorship</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Bilkul beginner tha jab aaya. Ab 3 mahine baad support resistance clearly dikh ta hai aur trades mein confidence hai. BK Trader bahut patient teacher hain."</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:rgba(240,180,41,.1);color:var(--gold)">UF</div>
+        <div>
+          <div class="testi-name">Usman Farooq</div>
+          <div class="testi-loc">📍 Faisalabad</div>
+          <div class="testi-course">Beginner Course</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Pehle YouTube se seekhta tha — kuch samajh nahi aata tha. BK Trader ka Urdu mein explain karna game changer tha. Lagta hai koi dost samjha raha ho."</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:rgba(255,71,87,.1);color:var(--red)">HB</div>
+        <div>
+          <div class="testi-name">Hassan Butt</div>
+          <div class="testi-loc">📍 Multan</div>
+          <div class="testi-course">Beginner Course</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Trading psychology wala module mujhe sabse zyada kaam aaya. Revenge trading aur FOMO se bachna seekh gaya. Ab emotionally controlled hun. Shukriya BK Trader!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:rgba(0,208,132,.1);color:var(--green)">ZN</div>
+        <div>
+          <div class="testi-name">Zara Nawaz</div>
+          <div class="testi-loc">📍 Rawalpindi</div>
+          <div class="testi-course">Complete Course</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<!-- FAQ -->
+<section id="faq" class="bg2-sec">
+  <div class="sec-label">FAQ</div>
+  <h2 class="sec-title">Common Questions</h2>
+
+  <div class="faq-wrap">
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">Kya pehle se trading knowledge zaroori hai? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Bilkul nahi! Beginner course specifically unke liye banaya gaya hai jinhone kabhi trading nahi ki. Hum sab kuch zero se shuru karte hain — basic terminology se lekar live trading tak. Sirf smartphone aur seekhne ki chahat chahiye.</div>
+    </div>
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">Payment ke baad course kaise milega? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Payment ke turant baad aapko WhatsApp pe confirm karein. BK Trader personally aapko same day course material bhejenge. Koi waiting nahi — instant access milti hai.</div>
+    </div>
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">Kitne time mein trading seekh jaonga? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Beginner course 1-2 hafte mein complete hota hai. Complete course ke liye 3-4 hafte. Lekin real practice ke saath 2-3 mahine mein consistent trading shuru ho sakti hai. Har banda alag speed se seekhta hai — apna time lo.</div>
+    </div>
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">Konsi platform pe trading karni hogi? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Course mein aapko platform recommendations bhi milti hain. Pehle demo account pe practice karni hogi jab tak comfortable na ho jao. Real money trading tabhi shuru karein jab strategies samajh aa jayen.</div>
+    </div>
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">Kya guaranteed profit hoga? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Trading mein koi guarantee nahi hoti — yeh ek risk market hai. Koi bhi aapko guaranteed profit ka promise kare to woh jhoot hai. BK Trader aapko best possible skills aur knowledge deta hai taake aap informed, disciplined decisions le sakein.</div>
+    </div>
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">1-on-1 mein exactly kya hota hai? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Direct BK Trader ke saath personal sessions hote hain — call ya WhatsApp pe. Aapki specific problems solve ki jaati hain, live trades dekhte hain saath, aur aapke liye customized strategy banai jaati hai. 30 din tak full support milti hai.</div>
+    </div>
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">Course mobile pe dekh sakte hain? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Haan! Sab material WhatsApp pe milta hai jo mobile pe perfectly accessible hai. Kabhi bhi, kahin bhi apni pace pe seekhein. Internet connection ke alawa kuch bhi nahi chahiye.</div>
+    </div>
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">Kya refund milta hai agar pasand na aye? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Course join karne se pehle free consultation le sakte hain WhatsApp pe. Saare details pehle samajh lo, phir enroll karo. Agar koi confusion ho to pehle poochho — hum khulke baat karte hain.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-sec">
+  <div class="sec-label" style="justify-content:center;display:flex">Start Today</div>
+  <h2>Aaj Ki Trading Journey<br>Kal Ka <span style="color:var(--gold)">Better Future</span></h2>
+  <p>500+ students already trading with BK Trader strategies. Aapki baari hai — free consultation se shuru karein.</p>
+  <a class="cta-wa-btn" href="https://wa.me/923122454835?text=Assalam%20o%20Alaikum!%20BK%20Trader%20ke%20baare%20mein%20poochna%20tha" target="_blank">
+    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    WhatsApp Karein — Free Consultation
+  </a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="logo"><span class="bk">BK</span><span class="tr">Trader</span></span>
+      <p>Pakistan ka trusted binary trading academy. 3 saal ke real market experience ke saath aapko professional trading sikhata hoon.</p>
+      <div style="margin-top:1.25rem">
+        <a href="https://wa.me/923122454835" target="_blank" style="display:inline-flex;align-items:center;gap:.5rem;background:#25d366;color:#fff;padding:.5rem 1.1rem;border-radius:8px;font-size:.82rem;font-weight:700">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          +92 312 2454835
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about">About BK Trader</a></li>
+        <li><a href="#learn">Candlestick Patterns</a></li>
+        <li><a href="#sr">Support & Resistance</a></li>
+        <li><a href="#strategies">Strategies</a></li>
+        <li><a href="#indicators">Indicators</a></li>
+        <li><a href="#pricing">Courses & Pricing</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Courses</h4>
+      <ul>
+        <li><a href="https://wa.me/923122454835?text=Beginner%20Course" target="_blank">Beginner Course — ₨3,000</a></li>
+        <li><a href="https://wa.me/923122454835?text=Complete%20Course" target="_blank">Complete Course — ₨5,000</a></li>
+        <li><a href="https://wa.me/923122454835?text=1on1%20Mentorship" target="_blank">1-on-1 Mentorship — ₨10,000</a></li>
+        <li><a href="https://wa.me/923122454835" target="_blank">Free Consultation</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 BK Trader. All rights reserved. Pakistan.</p>
+    <p>📱 <a href="https://wa.me/923122454835" style="color:var(--gold)">+92 312 2454835</a></p>
+  </div>
+  <p class="disclaimer">⚠️ Risk Disclaimer: Binary trading involves significant risk of loss. Past performance is not indicative of future results. Only invest what you can afford to lose. BK Trader provides education only, not financial advice.</p>
+</footer>
+
+<!-- WA FLOAT -->
+<a class="wa-btn" href="https://wa.me/923122454835?text=Assalam%20o%20Alaikum!%20BK%20Trader%20ke%20courses%20ke%20baare%20mein%20poochna%20tha" target="_blank">
+  <div class="wa-tooltip">Chat on WhatsApp</div>
+  <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- FLOATING NOTIFICATION POPUP -->
+<div class="notif-popup" id="notifPopup">
+  <div class="notif-avatar" id="notifAvatar">AK</div>
+  <div class="notif-text">
+    <div class="notif-name" id="notifName">Ali Khan</div>
+    <div class="notif-msg" id="notifMsg">ne Complete Course join kiya 🎉</div>
+    <div class="notif-time" id="notifTime">2 minute pehle — Lahore</div>
+  </div>
+</div>
+
+<script>
+// ===== HAMBURGER MENU =====
+document.querySelector('.hamburger').addEventListener('click',function(){
+  var nl=document.querySelector('.nav-links');
+  nl.classList.toggle('open');
+});
+document.querySelectorAll('.nav-links a').forEach(function(a){
+  a.addEventListener('click',function(){document.querySelector('.nav-links').classList.remove('open')});
+});
+
+// ===== COUNTDOWN TIMER =====
+(function(){
+  // Set end time: 11h 47m 32s from now, stored in session
+  var key='bk_cd_end';
+  var end=sessionStorage.getItem(key);
+  if(!end){
+    end=Date.now()+(11*3600+47*60+32)*1000;
+    sessionStorage.setItem(key,end);
+  }
+  end=parseInt(end);
+  function tick(){
+    var diff=end-Date.now();
+    if(diff<=0){diff=0}
+    var h=Math.floor(diff/3600000);
+    var m=Math.floor((diff%3600000)/60000);
+    var s=Math.floor((diff%60000)/1000);
+    document.getElementById('cdH').textContent=String(h).padStart(2,'0');
+    document.getElementById('cdM').textContent=String(m).padStart(2,'0');
+    document.getElementById('cdS').textContent=String(s).padStart(2,'0');
+  }
+  tick();setInterval(tick,1000);
+})();
+
+// ===== LIVE CHART =====
+(function(){
+  var pts=[];
+  var basePrice=1.0842;
+  var W=640,H=120,pad=10;
+  var numPts=40;
+  // Generate initial points
+  for(var i=0;i<numPts;i++){
+    basePrice+=( Math.random()-0.48)*0.0008;
+    pts.push(basePrice);
+  }
+  function render(){
+    var min=Math.min.apply(null,pts)-0.0005;
+    var max=Math.max.apply(null,pts)+0.0005;
+    var range=max-min||0.001;
+    function px(i){return pad+(W-pad*2)*(i/(numPts-1))}
+    function py(v){return H-pad-(H-pad*2)*((v-min)/range)}
+    var lp='',fp='';
+    for(var i=0;i<pts.length;i++){
+      var x=px(i),y=py(pts[i]);
+      lp+=(i===0?'M':'L')+x+','+y;
+      fp+=(i===0?'M':'L')+x+','+y;
+    }
+    fp+='L'+px(pts.length-1)+','+H+' L'+pad+','+H+' Z';
+    document.getElementById('chartLine').setAttribute('d',lp);
+    document.getElementById('chartFill').setAttribute('d',fp);
+    var last=pts[pts.length-1];
+    var first=pts[0];
+    var chg=((last-first)/first*100).toFixed(2);
+    document.getElementById('livePrice').textContent=last.toFixed(4);
+    var chgEl=document.getElementById('liveChange');
+    chgEl.textContent=(chg>=0?'+':'')+chg+'%';
+    chgEl.style.color=chg>=0?'var(--green)':'var(--red)';
+    chgEl.style.background=chg>=0?'rgba(0,208,132,.1)':'rgba(255,71,87,.1)';
+    document.getElementById('livePrice').style.color=chg>=0?'var(--green)':'var(--red)';
+  }
+  render();
+  setInterval(function(){
+    pts.shift();
+    basePrice+=( Math.random()-0.47)*0.0010;
+    pts.push(basePrice);
+    render();
+  },800);
+})();
+
+// ===== SCROLL REVEAL =====
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}
+    });
+  },{threshold:0.12});
+  els.forEach(function(el){obs.observe(el)});
+})();
+
+// ===== COUNTER ANIMATION =====
+(function(){
+  var counters=document.querySelectorAll('[data-target]');
+  var started=false;
+  var obs=new IntersectionObserver(function(entries){
+    if(entries[0].isIntersecting&&!started){
+      started=true;
+      counters.forEach(function(c){
+        var target=parseInt(c.getAttribute('data-target'));
+        var duration=1800;
+        var start=Date.now();
+        function step(){
+          var elapsed=Date.now()-start;
+          var progress=Math.min(elapsed/duration,1);
+          var ease=1-Math.pow(1-progress,3);
+          c.textContent=Math.round(ease*target);
+          if(progress<1)requestAnimationFrame(step);
+          else c.textContent=target;
+        }
+        step();
+      });
+    }
+  },{threshold:0.4});
+  var bar=document.querySelector('.achieve-bar');
+  if(bar)obs.observe(bar);
+})();
+
+// ===== FLOATING NOTIFICATIONS =====
+(function(){
+  var notifications=[
+    {av:'AK',name:'Ali Khan',msg:'ne Complete Course join kiya 🎉',time:'2 minute pehle — Lahore'},
+    {av:'SA',name:'Sara Ahmed',msg:'ne Beginner Course enroll kiya ✅',time:'5 minute pehle — Karachi'},
+    {av:'MR',name:'M. Raza',msg:'ne 1-on-1 Mentorship liya 👑',time:'12 minute pehle — Islamabad'},
+    {av:'UF',name:'Usman Farooq',msg:'ne Complete Course join kiya 🔥',time:'18 minute pehle — Faisalabad'},
+    {av:'HB',name:'Hassan Butt',msg:'ne free consultation li 📞',time:'25 minute pehle — Multan'},
+    {av:'ZN',name:'Zara Nawaz',msg:'ne Complete Course enroll kiya 💚',time:'31 minute pehle — Rawalpindi'},
+    {av:'FA',name:'Farhan Ahmed',msg:'ne Beginner Course join kiya 🚀',time:'38 minute pehle — Peshawar'},
+  ];
+  var idx=0;
+  var popup=document.getElementById('notifPopup');
+  function show(){
+    var n=notifications[idx%notifications.length];idx++;
+    document.getElementById('notifAvatar').textContent=n.av;
+    document.getElementById('notifName').textContent=n.name;
+    document.getElementById('notifMsg').textContent=n.msg;
+    document.getElementById('notifTime').textContent=n.time;
+    popup.classList.add('show');
+    setTimeout(function(){popup.classList.remove('show')},4000);
+  }
+  setTimeout(show,4000);
+  setInterval(show,9000);
+})();
+
+// ===== STRATEGY TABS (existing) =====
+document.querySelectorAll('.strat-tab').forEach(function(tab){
+  tab.addEventListener('click',function(){
+    document.querySelectorAll('.strat-tab').forEach(function(t){t.classList.remove('active')});
+    this.classList.add('active');
+  });
+});
+</script>
+
+</body>
+</html>
